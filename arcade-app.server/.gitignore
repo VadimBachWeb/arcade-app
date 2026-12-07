@@ -1,0 +1,33 @@
+# Зависимости
+node_modules/
+
+# Переменные окружения (пароли, ключи API, настройки БД)
+.env
+.env.local
+.env.*.local
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Сборка и временные файлы (актуально для TypeScript / сборщиков)
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
+
+# Настройки редакторов и IDE
+.vscode/
+.idea/
+*.swp
+*.swo
