@@ -5,7 +5,7 @@ export class ScoreApiService {
 
   async fetchLeaderboard() {
     const response = await fetch(`${this.baseUrl}/scores`);
-    if (!response.ok) throw new Error('Не удалось загрузить таблицу лидеров');
+    if (!response.ok) throw new Error('Failed to fetch leaderboard');
     return response.json();
   }
 
@@ -15,7 +15,7 @@ export class ScoreApiService {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ playerName, score }),
     });
-    if (!response.ok) throw new Error('Не удалось сохранить результат');
+    if (!response.ok) throw new Error('Failed to save score');
     return response.json();
   }
 }

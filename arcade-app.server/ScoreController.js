@@ -15,11 +15,13 @@ export class ScoreController {
   saveScore = async (req, res) => {
     try {
       const { playerName, score } = req.body;
-      if (!playerName || typeof score !== 'number' || score < 0) {
+      const trimmedName = typeof playerName === 'string' ? playerName.trim().slice(0, 30) : '';
+      if (!trimmedName || typeof score !== 'number' || Number.isNaN(score) || score < 0) {
         return res.status(400).json({ error: 'Некорректные данные' });
       }
-      const saved = await this.repository.addScore(playerName.trim().slice(0, 30), Math.floor(score));
-      res.status(201).json(saved);
+      const result = await this.repository.saveOrUpdateScore(trimmedName, Math.floor(score));
+      const status = result.isNewRecord && result.previousBest === null ? 201 : 200;
+      res.status(status).json(result);
     } catch (err) {
       res.status(500).json({ error: 'Ошибка сохранения рекорда' });
     }
